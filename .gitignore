@@ -1,1 +1,9 @@
 notes/
+HANDOFF*.md
+*.apk
+android/*.jks
+android/keystore.properties
+android/local.properties
+android/.gradle/
+android/build/
+user-site/

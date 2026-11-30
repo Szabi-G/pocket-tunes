@@ -1,0 +1,29 @@
+// Trusted Web Activity: the APK opens https://szabi-g.github.io/pocket-tunes/ full screen in Chrome (or Samsung Internet),
+// which keeps background play + lock-screen controls. Updates to the site reach every installed APK.
+plugins { id 'com.android.application' version '8.7.3' }
+
+def ks = new Properties()
+file('keystore.properties').withInputStream { ks.load(it) } // the signing key: keep pocket-tunes.jks + this file, or you can't update the APK
+
+android {
+    namespace 'io.github.szabig.pockettunes'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.szabig.pockettunes'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            storeFile file(ks.storeFile)
+            storePassword ks.storePassword
+            keyAlias ks.keyAlias
+            keyPassword ks.keyPassword
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release } }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
